@@ -227,7 +227,7 @@ app.get('/owner/dashboard', verifyToken, async (req, res) => {
         const store = stores[0];
 
         const [ratings] = await db.execute(`
-            SELECT r.rating, u.name, u.email
+            SELECT r.rating, u.name AS user_name, u.email AS user_email
             FROM ratings r
             JOIN users u ON r.user_id = u.id
             WHERE r.store_id = ?

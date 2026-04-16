@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import api from "../api/axios"; // adjust path if needed
+import api from "../api/axios";
 
 const OwnerDashboard = () => {
   const [storeData, setStoreData] = useState(null);
@@ -11,14 +11,11 @@ const OwnerDashboard = () => {
     const fetchOwnerData = async () => {
       try {
         const res = await api.get("/owner/dashboard", {
-          headers: {
-            Authorization: token, // or `Bearer ${token}` if backend requires
-          },
+          headers: { Authorization: token },
         });
-
         setStoreData(res.data);
       } catch (err) {
-        console.error("Error fetching owner data:", err);
+        console.error(err);
       } finally {
         setLoading(false);
       }
@@ -27,24 +24,20 @@ const OwnerDashboard = () => {
     fetchOwnerData();
   }, [token]);
 
-  // ✅ Loading state
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-gray-600">
+      <div className="min-h-screen flex items-center justify-center text-gray-700">
         Loading dashboard...
       </div>
     );
   }
 
-  // ✅ No store assigned
   if (!storeData) {
     return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded text-yellow-800 shadow-sm max-w-md">
+      <div className="flex items-center justify-center min-h-[80vh]">
+        <div className="bg-yellow-50 border-l-4 border-yellow-400 p-6 rounded shadow-md">
           <p className="font-bold">No Store Assigned</p>
-          <p>
-            An Admin needs to create a store and assign it to your email address.
-          </p>
+          <p>Admin must assign a store.</p>
         </div>
       </div>
     );
@@ -53,89 +46,84 @@ const OwnerDashboard = () => {
   const { store, ratings } = storeData;
 
   return (
-    <div className="container mx-auto px-4 py-8">
-      
-      <h1 className="text-3xl font-bold mb-8 text-gray-900">
+    <div className="container mx-auto px-4 py-10">
+
+      {/* Title */}
+      <h1 className="text-3xl font-extrabold mb-10 text-gray-900">
         Store Owner Dashboard
       </h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        
-        {/* Store Info */}
-        <div className="lg:col-span-1">
-          <div className="bg-gray-50 p-8 rounded-xl shadow-lg text-white text-center sticky top-24">
-            
-            <div className="text-5xl mb-4">🏪</div>
 
-            <h2 className="text-2xl font-bold mb-2">
-              {store?.name || "Store Name"}
-            </h2>
+        {/* LEFT CARD */}
+        <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-8 text-center">
+          
+          <div className="text-5xl mb-4">🏪</div>
 
-            <p className="text-indigo-200 mb-6">
-              {store?.address || "No Address"}
-            </p>
+          <h2 className="text-2xl font-bold text-gray-900">
+            {store?.name}
+          </h2>
 
-            <div className="bg-white/20 rounded-lg p-4">
-              <p className="text-sm uppercase tracking-wider mb-1">
-                Average Rating
-              </p>
+          <p className="text-gray-500 mb-6">
+            {store?.address}
+          </p>
 
-              <p className="text-5xl font-black text-yellow-300">
-                ★ {store?.avg_rating
+          <div className="bg-gray-100 rounded-lg p-5">
+            <p className="text-sm text-gray-600 mb-2">Average Rating</p>
+
+            <div className="flex justify-center items-center gap-3">
+              <span className="text-5xl text-yellow-500">★</span>
+              <span className="text-4xl font-bold text-gray-900">
+                {store?.avg_rating
                   ? Number(store.avg_rating).toFixed(1)
                   : "N/A"}
-              </p>
+              </span>
             </div>
           </div>
         </div>
 
-        {/* Ratings Table */}
+        {/* RIGHT SIDE */}
         <div className="lg:col-span-2">
-          
-          <h3 className="text-2xl font-bold mb-4 text-gray-800">
+
+          <h3 className="text-2xl font-bold mb-4 text-gray-900">
             Recent Ratings
           </h3>
 
-          <div className="bg-white rounded-xl shadow-md border border-gray-100 overflow-hidden">
-            
+          <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-4">
+
             {ratings.length === 0 ? (
-              <p className="p-6 text-gray-500 italic">
-                No ratings submitted yet.
+              <p className="text-gray-500 italic text-center py-6">
+                No ratings yet
               </p>
             ) : (
-              <table className="w-full text-left">
-                
-                <thead className="bg-gray-50  border-b border-gray-200">
-                  <tr>
-                    <th className="p-4">User Name</th>
-                    <th className="p-4">Email</th>
-                    <th className="p-4">Rating</th>
-                  </tr>
-                </thead>
+              <div className="space-y-4">
 
-                <tbody>
-                  {ratings.map((r, idx) => (
-                    <tr
-                      key={idx}
-                      className="border-b border-gray-50 hover:bg-gray-50"
-                    >
-                      <td className="p-4 font-semibold text-gray-800">
-                        {r.user_name}
-                      </td>
+                {ratings.map((r, idx) => (
+                  <div
+                    key={idx}
+                    className="flex justify-between items-center bg-gray-50 p-4 rounded-lg shadow-sm hover:shadow-md transition"
+                  >
+                    
+                    {/* User Info */}
+                    <div>
+                      <p className="font-semibold text-gray-900">
+                        {r.user_name || "Unknown User"}
+                      </p>
+                      <p className="text-sm text-gray-500">
+                        {r.user_email || "No Email"}
+                      </p>
+                    </div>
 
-                      <td className="p-4 text-gray-500">
-                        {r.user_email}
-                      </td>
+                    {/* Rating */}
+                    <div className="text-yellow-500 text-lg font-bold">
+                      {"★".repeat(r.rating)}
+                      {"☆".repeat(5 - r.rating)}
+                    </div>
 
-                      <td className="p-4 text-yellow-500 font-bold text-lg">
-                        {"★".repeat(r.rating)}
-                        {"☆".repeat(5 - r.rating)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
+                  </div>
+                ))}
 
-              </table>
+              </div>
             )}
           </div>
         </div>

@@ -35,7 +35,7 @@ const AdminDashboard = () => {
 
   const fetchData = async () => {
     try {
-      const headers = { Authorization: token }; // or Bearer
+      const headers = { Authorization: token };
 
       const sRes = await api.get("/dashboard/stats", { headers });
       const stRes = await api.get("/admin/stores", { headers });
@@ -44,7 +44,6 @@ const AdminDashboard = () => {
       setStats(sRes.data);
       setStores(stRes.data);
       setUsers(uRes.data);
-
     } catch (err) {
       console.error("Error fetching data:", err);
     } finally {
@@ -66,7 +65,6 @@ const AdminDashboard = () => {
       setNewStore({ name: "", email: "", address: "", owner_email: "" });
       fetchData();
       alert("✅ Store added successfully");
-
     } catch (err) {
       alert(err.response?.data?.message || "Error adding store");
     }
@@ -89,7 +87,6 @@ const AdminDashboard = () => {
 
       fetchData();
       alert("✅ User added successfully");
-
     } catch (err) {
       alert(err.response?.data?.message || "Error adding user");
     }
@@ -120,44 +117,46 @@ const AdminDashboard = () => {
     });
   }, [users, searchQuery, sortConfig]);
 
-  // ✅ Loading
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-gray-600">
+      <div className="min-h-screen flex items-center justify-center text-gray-700 text-lg">
         Loading admin dashboard...
       </div>
     );
   }
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-10">
 
-      <h1 className="text-3xl font-bold mb-8">Admin Dashboard</h1>
+      {/* Title */}
+      <h1 className="text-3xl font-extrabold mb-10 text-gray-900">
+        Admin Dashboard
+      </h1>
 
       {/* Stats */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-        <div className="bg-white p-6 rounded-xl shadow border-l-4 border-blue-500">
-          <h3>Total Users</h3>
-          <p className="text-3xl font-bold">{stats.users}</p>
+        <div className="bg-white/90 backdrop-blur-lg p-6 rounded-xl shadow-lg border border-gray-200">
+          <h3 className="text-gray-600 font-semibold">Total Users</h3>
+          <p className="text-3xl font-bold text-gray-900">{stats.users}</p>
         </div>
 
-        <div className="bg-white p-6 rounded-xl shadow border-l-4 border-purple-500">
-          <h3>Total Stores</h3>
-          <p className="text-3xl font-bold">{stats.stores}</p>
+        <div className="bg-white/90 backdrop-blur-lg p-6 rounded-xl shadow-lg border border-gray-200">
+          <h3 className="text-gray-600 font-semibold">Total Stores</h3>
+          <p className="text-3xl font-bold text-gray-900">{stats.stores}</p>
         </div>
 
-        <div className="bg-white p-6 rounded-xl shadow border-l-4 border-pink-500">
-          <h3>Total Ratings</h3>
-          <p className="text-3xl font-bold">{stats.ratings}</p>
+        <div className="bg-white/90 backdrop-blur-lg p-6 rounded-xl shadow-lg border border-gray-200">
+          <h3 className="text-gray-600 font-semibold">Total Ratings</h3>
+          <p className="text-3xl font-bold text-gray-900">{stats.ratings}</p>
         </div>
       </div>
 
       {/* Forms */}
       <div className="grid md:grid-cols-2 gap-6 mb-10">
-        
+
         {/* Add Store */}
-        <form onSubmit={addStore} className="bg-white p-6 rounded shadow">
-          <h3 className="font-bold mb-3">Add Store</h3>
+        <form onSubmit={addStore} className="bg-white/90 backdrop-blur-lg p-6 rounded-xl shadow-lg border border-gray-200">
+          <h3 className="font-bold mb-4 text-gray-800 text-lg">Add Store</h3>
 
           <Input placeholder="Store Name" value={newStore.name} onChange={e => setNewStore({...newStore, name: e.target.value})}/>
           <Input placeholder="Email" value={newStore.email} onChange={e => setNewStore({...newStore, email: e.target.value})}/>
@@ -168,8 +167,8 @@ const AdminDashboard = () => {
         </form>
 
         {/* Add User */}
-        <form onSubmit={addUser} className="bg-white p-6 rounded shadow">
-          <h3 className="font-bold mb-3">Add User</h3>
+        <form onSubmit={addUser} className="bg-white/90 backdrop-blur-lg p-6 rounded-xl shadow-lg border border-gray-200">
+          <h3 className="font-bold mb-4 text-gray-800 text-lg">Add User</h3>
 
           <Input placeholder="Name" value={newUser.name} onChange={e => setNewUser({...newUser, name: e.target.value})}/>
           <Input placeholder="Email" value={newUser.email} onChange={e => setNewUser({...newUser, email: e.target.value})}/>
@@ -190,31 +189,31 @@ const AdminDashboard = () => {
       </div>
 
       {/* Users Table */}
-      <div className="bg-white p-6 rounded shadow">
-        
+      <div className="bg-white/90 backdrop-blur-lg p-6 rounded-xl shadow-lg border border-gray-200">
+
         <Input
           placeholder="Search..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />
 
-        <table className="w-full mt-4">
-          <thead>
+        <table className="w-full mt-4 text-gray-800">
+          <thead className="bg-gray-100">
             <tr>
-              <th onClick={() => requestSort("name")}>Name</th>
-              <th>Email</th>
-              <th>Role</th>
-              <th>Rating</th>
+              <th className="p-3 text-left cursor-pointer" onClick={() => requestSort("name")}>Name</th>
+              <th className="p-3 text-left">Email</th>
+              <th className="p-3 text-left">Role</th>
+              <th className="p-3 text-left">Rating</th>
             </tr>
           </thead>
 
           <tbody>
             {filteredUsers.map((u) => (
-              <tr key={u.id}>
-                <td>{u.name}</td>
-                <td>{u.email}</td>
-                <td>{u.role}</td>
-                <td>{u.store_rating || "-"}</td>
+              <tr key={u.id} className="border-b hover:bg-gray-50">
+                <td className="p-3">{u.name}</td>
+                <td className="p-3">{u.email}</td>
+                <td className="p-3 capitalize">{u.role}</td>
+                <td className="p-3">{u.store_rating || "-"}</td>
               </tr>
             ))}
           </tbody>
