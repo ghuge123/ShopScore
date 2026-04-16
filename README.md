@@ -1,117 +1,196 @@
-<h1 align="center">🌟 RateSphere: Advanced Store Rating System 🌟</h1>
+# 🏪 ShopScore
 
-<p align="center">
-  A comprehensive, role-based full-stack web application designed for users to rate stores, owners to track performance, and administrators to manage the platform.
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
-  <img src="https://img.shields.io/badge/Styling-Tailwind%20CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" />
-  <img src="https://img.shields.io/badge/Backend-Node.js%20%2B%20Express-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" />
-  <img src="https://img.shields.io/badge/Database-MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
-</p>
+ShopScore is a full-stack web application that allows users to rate stores and enables store owners to track their ratings. The system includes role-based access control for Admins, Users, and Store Owners.
 
 ---
 
-## ⚙️ Project Overview
+## 🚀 Tech Stack
 
-**RateSphere** goes beyond a simple rating app by implementing a robust **Role-Based Access Control (RBAC)** system. Built to handle complex entity relationships, the platform serves three distinct user types with tailored dashboards and permissions. 
+**Frontend:**
 
-It demonstrates proficiency in modern full-stack architecture, secure JWT authentication, strict input validation, and responsive UI design.
+* React.js
+* Tailwind CSS
 
----
+**Backend:**
 
-## 🧰 Tech Stack
+* Node.js
+* Express.js
 
-### 💻 Frontend
-* **React.js (via Vite):** For lightning-fast development and optimized builds.
-* **Tailwind CSS:** For a highly responsive, modern, and clean light-theme UI.
-* **Axios:** For handling API requests with interceptors.
-* **React Router DOM:** For secure, role-based client-side routing.
+**Database:**
 
-### 🛠 Backend
-* **Node.js & Express.js:** Handling RESTful API routing and server logic.
-* **JSON Web Tokens (JWT):** For stateless, secure user sessions.
-* **Bcrypt.js:** For cryptographic password hashing.
-
-### 🗄 Database
-* **MySQL:** Relational database handling complex joins between Users, Stores, and Ratings.
+* MySQL
 
 ---
 
-## 🚀 Key Features
+## 👤 User Roles & Features
 
-### 🛡️ Role-Based Architecture
-* **System Administrator:** Can manage the entire platform, add new internal users (Admins/Users), register new stores, assign Store Owners, and view platform-wide statistics.
-* **Store Owner:** Possesses a dedicated dashboard to track their specific store's average rating and view a detailed log of which users submitted reviews.
-* **Normal User:** Can browse the platform, search/sort stores, and submit or update their 1-to-5 star ratings.
+### 🔑 1. System Administrator
 
-### 🔒 Security & Validation
-* **JWT Authentication:** Protected routes on both the frontend and backend.
-* **Strict Form Validations:** Enforces complex password rules (8-16 chars, uppercase, special chars), string length limits, and prevents duplicate email registrations.
-* **Secure Password Updates:** Users and Owners can securely update their passwords post-login, and utilize a pre-login Forgot Password flow.
+* Add new users (Admin, Normal User, Store Owner)
+* Add new stores and assign them to store owners
+* View dashboard with:
 
-### ✨ Dynamic UI/UX
-* **Advanced Data Tables:** Includes sorting (Ascending/Descending) and real-time search filtering across dashboards.
-* **Interactive Components:** Custom SVG star-rating components and responsive grid layouts.
+  * Total users
+  * Total stores
+  * Total ratings
+* View and filter users and stores
+* Manage platform data
 
 ---
 
-## 📁 Project Structure
-```text
-RateSphere/
-├── client/                 # React + Vite Frontend
-│   ├── src/
-│   │   ├── App.jsx         # Main application shell and routing
-│   │   ├── index.css       # Tailwind directives
-│   │   └── main.jsx        # React DOM entry point
-│   ├── package.json
-│   └── tailwind.config.js
-├── server/                 # Node + Express Backend
-│   ├── index.js            # Main server file and API routes
-│   ├── db.js               # MySQL connection pool
-│   ├── .env                # Environment variables
-│   └── package.json
-└── README.md
+### 👤 2. Normal User
 
-🧑‍💻 Getting Started
-✅ Prerequisites
-Node.js (v16+)
+* Register and login
+* View all stores
+* Search stores by name and address
+* Submit ratings (1–5)
+* Modify submitted ratings
+* Update password
 
-MySQL (Local or Cloud-hosted like Railway)
+---
 
-Git
+### 🏪 3. Store Owner
 
-1️⃣ Clone the Repository
-Bash
-git clone [https://github.com/Sarthakkeche/RateSphere.git](https://github.com/Sarthakkeche/RateSphere.git)
-cd RateSphere
+* Login to dashboard
+* View assigned store details
+* See average rating
+* View users who rated their store
+* Update password
 
-2️⃣ Backend Setup
-Bash
+---
+
+## 🔐 Authentication
+
+* JWT-based authentication
+* Role-based authorization
+* Secure password hashing using bcrypt
+
+---
+
+## 📊 Features
+
+* ⭐ Store rating system (1–5)
+* 🔍 Search & filter functionality
+* 📈 Average rating calculation
+* 👥 Role-based dashboards
+* 🔐 Secure login/signup
+* 🎨 Clean and responsive UI
+
+---
+
+## ⚙️ Project Setup
+
+### 📌 1. Clone Repository
+
+```bash
+git clone https://github.com/your-username/shopscore.git
+cd shopscore
+```
+
+---
+
+### 📌 2. Backend Setup
+
+```bash
 cd server
 npm install
-Create a .env file in the server directory and configure your database and JWT secret:
+```
 
-Code snippet
+Create `.env` file:
+
+```env
 PORT=5000
-MYSQL_URL="mysql://user:password@host:port/database"
-JWT_SECRET="your_super_secret_key"
-Start the backend server:
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=yourpassword
+DB_NAME=shopscore
+JWT_SECRET=your_secret_key
+```
 
-Bash
-npm run dev
-3️⃣ Frontend Setup
-Open a new terminal window:
+Run backend:
 
-Bash
+```bash
+npm start
+```
+
+---
+
+### 📌 3. Frontend Setup
+
+```bash
 cd client
 npm install
-npm run dev
+npm start
+```
+
+---
+
+## 🗄️ Database Tables
+
+* users
+* stores
+* ratings
+
+---
+
+## 🧪 Demo Credentials
+
+### 👨‍💼 Admin
+
+* **Email:** [admin@shopscore.com](mailto:admin@shopscore.com)
+* **Password:** Admin@123
+
+---
+
+### 👤 Normal User
+
+* **Email:** [john@gmail.com](mailto:user@test.com)
+* **Password:** Dipak@123
+
+---
+
+### 🏪 Store Owner
+
+* **Email:** [samir@gmail.com](mailto:owner@test.com)
+* **Password:** Samir@123
+
+---
+
+## 📌 Important Notes
+
+* Admin must assign a store to a store owner
+* Store owners cannot create stores themselves
+* Ratings are linked to both users and stores
+
+---
 
 
-👨‍💻 Author
-Sarthak Keche Full-Stack Developer
+---
 
-If you find this project helpful, feel free to ⭐ the repository!
-Would you like me to walk you through the Git commands to push your project up to your repository so you can show it off?
+## 🚀 Future Improvements
+
+* 📊 Analytics dashboard (charts)
+* 🔔 Toast notifications
+* 🌐 Deployment (Render/Vercel)
+* 📱 Mobile responsiveness improvements
+
+---
+
+## 🤝 Contribution
+
+Feel free to fork and improve this project.
+
+---
+
+## 📧 Contact
+
+**Dipak Ghuge**
+
+* GitHub: https://github.com/ghuge123
+* Email: [dipakghuge65@gmail.com.com](mailto:dipakghuge65@gmail.com)
+
+---
+
+## ⭐ Acknowledgment
+
+This project was developed as part of a FullStack Internship Coding Challenge.
